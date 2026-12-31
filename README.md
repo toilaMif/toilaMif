@@ -5,7 +5,7 @@
 
 I build AI systems that find the right evidence before they answer: search over video, RAG with citations, and agents that use tools under clear limits. I am a final-year Computer Science student at the Industrial University of Ho Chi Minh City and an AI Intern at [TechNext Asia](https://technext.asia/).
 
-[Portfolio](https://toilamif.github.io/trungportfolio/) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/th%C3%A0nh-trung-nguy%E1%BB%85n-500001382/)
+[LinkedIn](https://www.linkedin.com/in/th%C3%A0nh-trung-nguy%E1%BB%85n-500001382/)
 
 ## Featured work
 

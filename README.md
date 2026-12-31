@@ -25,13 +25,36 @@ Built with my team for the Ho Chi Minh City AI Challenge 2026. Type a Vietnamese
 
 ### Multimodal Lecture RAG, graduation thesis
 
-Ask a question about a Vietnamese lecture video and get an answer that cites the slide, the speech and the timestamp. Team of two. [Read the progress report (Vietnamese)](https://toilamif.github.io/bao-cao-lecture-rag/)
+Ask a question about a Vietnamese lecture video and get an answer that cites the slide, the speech and the timestamp. When the lecture lacks evidence, the system says so. Team of two. [Read the progress report (Vietnamese)](https://toilamif.github.io/bao-cao-lecture-rag/)
 
-- Dataset of 100 videos, 8,332 labeled frames and 1,200 reviewed questions
-- A trained router picks PaddleOCR, Qwen3-VL or skip for each frame (test macro-F1 0.86)
-- E5 and BM25 search with rank fusion, plus an agent that uses tools
+<img src="./assets/thesis-architecture.webp" width="100%" alt="System architecture: slides and speech are extracted from a lecture video, aligned by time, indexed, then used to answer questions with sources">
 
-`SigLIP` `PyTorch` `Qwen3-VL` `Faster-Whisper` `SQLite FTS5` `Gemini` `FastAPI` `React`
+**How it works**
+
+1. Split the video into slides and merge the gradual reveals of one slide
+2. Pick how to read each frame: skip it, use PaddleOCR, or use Qwen3-VL
+3. Transcribe the speech and align it with the slides by time
+4. Search with E5 and BM25, then merge the rankings with RRF
+5. Answer with Gemini and cite the sources, or hand hard questions to an agent with ten tools
+
+**What we measured**
+
+| Part | Result |
+|---|---|
+| Dataset we built | 100 videos, 8,332 labeled frames, 1,200 reviewed questions |
+| Frame classifier (SigLIP + MLP) | Macro-F1 0.86 on 13 unseen videos |
+| PaddleOCR + Qwen3-VL together | 36% less time than Qwen3-VL alone, 17.7% character error rate on 907 frames |
+| Search | Hit@3 0.84 when the question gives a time |
+
+A structured outline of each lecture improved every answering method (BERTScore F1, which measures similarity to reference answers, not correctness):
+
+| Method | Without outline | With outline |
+|---|---|---|
+| RAG | 0.68 | 0.74 |
+| Agent | 0.71 | 0.78 |
+| Agent + rule-based router | 0.64 | **0.78** |
+
+`SigLIP` `PyTorch` `PaddleOCR` `Qwen3-VL` `Faster-Whisper` `SQLite FTS5` `Gemini` `FastAPI` `React`
 
 ## More projects
 

@@ -1,84 +1,60 @@
-<div align="center">
-  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=230&color=0:dc2626,50:facc15,100:dc2626&text=Hey,%20I'm%20Trung&fontSize=44&fontAlignY=38&fontColor=ffffff&animation=fadeIn" alt="Header Banner"/>
-</div>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
+  <img src="./assets/banner-light.svg" width="100%" alt="Nguyen Thanh Trung, AI Engineer: LLM agents, RAG and multimodal search">
+</picture>
 
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=22&duration=2600&pause=900&color=A066FF&center=true&vCenter=true&width=700&lines=Welcome+to+my+GitHub!;Learning+AI+by+building+real+projects;More+%E2%80%A2+Improve+%E2%80%A2+Forever" alt="Typing SVG"/>
-</p>
+I build AI systems that find the right evidence before they answer: search over video, RAG with citations, and agents that use tools under clear limits. I am a final-year Computer Science student at the Industrial University of Ho Chi Minh City and an AI Intern at [TechNext Asia](https://technext.asia/).
 
-<p align="center">
-  <img src="https://www.emojiall.com/images/240/microsoft-teams/15.0/1f600.png" alt="avatar" width="120" height="120"/>
-</p>
+[Portfolio](https://toilamif.github.io/trungportfolio/) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/th%C3%A0nh-trung-nguy%E1%BB%85n-500001382/)
 
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=toilaMif&label=Profile%20Views&color=7c3aed&style=for-the-badge" alt="Profile Views"/>
-  <img src="https://img.shields.io/badge/Focus-AI%20%7C%20Deep%20Learning%20%7C%20Machine%20Learning-DC2626?style=for-the-badge" alt="Focus"/>
-  <img src="https://img.shields.io/badge/Mindset-Learn%20Build%20Improve-FF6F61?style=for-the-badge" alt="Mindset"/>
-</p>
+## Featured work
 
----
+### [Multimodal video event retrieval](https://github.com/toilaMif/AIC_TTVN)
 
-## About Me
+Built with my team for the Ho Chi Minh City AI Challenge 2026. Type a Vietnamese description and find the matching moment in 873 news videos (about 130 hours, 177K keyframes).
 
-Hi, I'm Trung. I am learning and building in AI, Machine Learning, Deep Learning, Computer Vision, NLP, and LLM applications.
+<a href="https://github.com/toilaMif/AIC_TTVN">
+  <img src="https://raw.githubusercontent.com/toilaMif/AIC_TTVN/main/docs/screenshots/visual-search.png" width="100%" alt="Search results for a Vietnamese query about people cycling on a road">
+</a>
 
-- I like learning by doing, turning small ideas into working projects.
-- I am improving my Python, model training, data processing, and deployment skills.
-- My motto is **More - Improve - Forever**.
+- Searches images, speech, on-screen text, objects and captions
+- Combines Milvus vector search with PostgreSQL full-text search
+- Opens the source video at the matching frame
 
-## Tech Stack
+`OpenCLIP` `Faster-Whisper` `PaddleOCR` `YOLO` `Qwen2.5-VL` `Milvus` `FastAPI` `React`
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
-  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch"/>
-  <img src="https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white" alt="TensorFlow"/>
-  <img src="https://img.shields.io/badge/Scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="Scikit-learn"/>
-  <img src="https://img.shields.io/badge/Hugging%20Face-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="Hugging Face"/>
-  <img src="https://img.shields.io/badge/Keras-D00000?style=for-the-badge&logo=keras&logoColor=white" alt="Keras"/>
-  <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white" alt="OpenCV"/>
-  <img src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="Pandas"/>
-  <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy"/>
-  <img src="https://img.shields.io/badge/Matplotlib-11557C?style=for-the-badge&logo=plotly&logoColor=white" alt="Matplotlib"/>
-  <img src="https://img.shields.io/badge/Seaborn-4C72B0?style=for-the-badge&logo=python&logoColor=white" alt="Seaborn"/>
-</p>
+### Multimodal Lecture RAG, graduation thesis
 
-## Projects
+Ask a question about a Vietnamese lecture video and get an answer that cites the slide, the speech and the timestamp. Team of two. [Read the progress report (Vietnamese)](https://toilamif.github.io/bao-cao-lecture-rag/)
 
-| Project | Tech Stack | What I Built | Status |
-| ------- | ---------- | ------------ | ------ |
-| AI / ML practice projects | Python, scikit-learn, Pandas, NumPy | Data preprocessing, training, evaluation, and experiments | In progress |
-| Computer Vision experiments | Python, OpenCV, PyTorch | Image classification and visual recognition practice | In progress |
-| LLM / NLP learning projects | Python, Hugging Face, embeddings | Text processing, prompt design, and simple AI assistant workflows | In progress |
+- Dataset of 100 videos, 8,332 labeled frames and 1,200 reviewed questions
+- A trained router picks PaddleOCR, Qwen3-VL or skip for each frame (test macro-F1 0.86)
+- E5 and BM25 search with rank fusion, plus an agent that uses tools
 
-## Current Focus
+`SigLIP` `PyTorch` `Qwen3-VL` `Faster-Whisper` `SQLite FTS5` `Gemini` `FastAPI` `React`
 
-| Area | What I Am Improving |
-| ---- | ------------------- |
-| Machine Learning | Data preprocessing, feature engineering, model training, and evaluation metrics |
-| Deep Learning | Neural networks, PyTorch workflows, optimization, and model improvement |
-| Computer Vision | Image classification, object detection, and visual recognition experiments |
-| NLP & LLMs | Text processing, embeddings, prompt design, RAG, and assistant workflows |
-| AI Products | Serving models with APIs, building simple interfaces, and connecting AI features to users |
-| Problem Solving | Practicing algorithms, debugging calmly, and learning from real implementation problems |
+## More projects
 
-## AI Roadmap
+| Project | What it does | Built with |
+|---|---|---|
+| [YouTube summarization and Q&A](https://github.com/toilaMif/YouTube-Video-Summarization-and-Question-Answering-using-Retrieval-Augmented-Generation) | Splits a lecture into topics, summarizes it and answers with timestamps | PhoBERT, BGE-M3, Qwen |
+| [Vietnamese history NLI](https://github.com/toilaMif/NLI) | Decides whether one historical statement supports, contradicts or is neutral to another | TensorFlow, PyTorch, BiLSTM with attention |
+| [Chest X-ray classification](https://github.com/toilaMif/X-ray-classification-COVID-19_PNEUMONIA_NORMAL) | Compares three CNNs on COVID-19, pneumonia and normal images, with Grad-CAM | VGG16, ResNet50, DenseNet169 |
+| [IoT parking system](https://github.com/toilaMif/IoT-Automatic-Parking-System) | Runs gates, QR tickets and parking-slot detection, with web and mobile apps | ESP32, YOLO, FastAPI, React, Expo |
 
-| Stage | Focus |
-| ----- | ----- |
-| Foundation | Python, math for ML, statistics, data cleaning, and model evaluation |
-| Machine Learning | Regression, classification, clustering, feature engineering, and scikit-learn workflows |
-| Deep Learning | Neural networks, CNNs, RNNs, Transformers, PyTorch, and training loops |
-| Applied AI | Computer Vision, NLP, LLM apps, embeddings, RAG, and AI automation |
-| Deployment | FastAPI model serving, API testing, UI integration, documentation, and iteration |
+## At work
 
-## Connect With Me
+At TechNext Asia I work on AI for sales and operations. The code is private.
 
-<p align="center">
-  <a href="https://github.com/toilaMif">
-    <img src="https://img.shields.io/badge/GitHub-toilaMif-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
-  </a>
-</p>
+- **Sales agents on Odoo** that advise customers in chat, draft orders and hand off to staff
+- **A LangGraph procurement agent** that asks for missing details and waits for human approval
+- **An MCP server** that lets several coding agents share one skill library
 
-<div align="center">
-  <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&section=footer&height=170&color=0:dc2626,50:facc15,100:dc2626&text=Thanks%20for%20visiting!&desc=Feel%20free%20to%20explore%20my%20repositories%20and%20leave%20a%20star%20if%20you%20find%20them%20helpful!&descAlignY=75&fontSize=20&descSize=10&fontColor=ffffff&animation=fadeIn" alt="Footer Banner"/>
-</div>
+## Tools I use
+
+| Area | Tools |
+|---|---|
+| **LLMs and agents** | LangGraph, MCP, Claude API, Gemini API, RAG, tool calling |
+| **ML, vision and language** | PyTorch, TensorFlow, Scikit-learn, OpenCV, Hugging Face |
+| **Search and data** | Milvus, FAISS, PostgreSQL, SQLite FTS5 |
+| **Apps and deployment** | Python, JavaScript, FastAPI, React, Docker, Cloudflare Workers, Odoo |
